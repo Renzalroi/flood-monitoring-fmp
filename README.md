@@ -21,7 +21,8 @@ duplicate detection, and alert priority. See [docs/PROTOCOL.md](docs/PROTOCOL.md
 | SIM900A on Globe 2G | Registered, GPRS attached (G1 PASS, 2026-10-09) |
 | FMP over GPRS | 16/16 test frames ACKed on the first try (G2 PASS, 2026-10-09) |
 | ESP32 main firmware on SIM900A | **Not yet ported** (works over Wi-Fi) |
-| Dashboard, simulator | Exist; **not yet added to this repo** |
+| Dashboard (`server/fmp_dashboard.py`) | Working; read-only view of the database |
+| Simulator (`server/fmp_sim.py`) | 13/13 scenarios pass (2026-10-10) |
 | Sensor calibration | Not done |
 
 Full results: [evidence/2026-10-09/TEST-LOG.md](evidence/2026-10-09/TEST-LOG.md).
@@ -48,6 +49,29 @@ python fmp_server.py serve --port 5100 --devices FM001
 You should see `FMP server listening on 127.0.0.1:5100`. Leave this window open.
 To make it reachable from the cellular network during tests, start a TCP tunnel
 to `localhost:5100` (Pinggy) in a second window.
+
+## Open the dashboard
+
+In another window, from the `server` folder:
+
+```
+python fmp_dashboard.py --open
+```
+
+The browser opens `http://127.0.0.1:8080`. It only reads `fmp.db`, so start it in
+the same folder as the server.
+
+## Run the simulator
+
+```
+cd server
+python fmp_sim.py selftest
+```
+
+Runs 13 scenarios (lost ACKs, outages, priority, restart, corrupted and malformed
+frames) against a temporary server and prints PASS or FAIL for each. These check
+that the code behaves as designed on one computer; they are not cellular
+performance results.
 
 ## Run the tests
 

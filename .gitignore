@@ -4,6 +4,10 @@
 *.db-shm
 !evidence/**/*.db
 
+# simulator output
+fmp_results.json
+fmp_device_state.json
+
 # Python
 __pycache__/
 *.pyc
