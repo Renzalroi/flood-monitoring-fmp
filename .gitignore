@@ -1,0 +1,24 @@
+# live databases (keep dated copies under evidence/ only)
+*.db
+*.db-wal
+*.db-shm
+!evidence/**/*.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Arduino / editors
+build/
+.vscode/
+.idea/
+
+# Word lock files and OS clutter
+~$*.docx
+Thumbs.db
+.DS_Store
+
+# secrets
+secrets.h
+*.env
